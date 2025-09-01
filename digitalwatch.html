@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Watch</title>
+    <style>
+        *
+        {
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(55, 54, 54);
+            padding: 1rem;
+        }
+        .container
+        {
+            margin-top: 5rem;
+            display: flex;
+            background-color: white;
+            width: fit-content;
+            border: 1px solid black;
+            border-radius: 5px;
+            box-shadow: rgba(192, 185, 185, 0.4) 0px 30px 90px;
+        }
+        .dots
+        {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(206, 196, 11);
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px 0 0 5px;
+            
+        }
+        .dots p{
+            width: 10px;          /* circle width */
+            height: 10px;         /* circle height */
+            background: rgb(44, 43, 43);    /* dot color */
+            border-radius: 50%;   /* makes it a circle */
+            margin: 6px 0;
+        }
+
+        #clock
+        {
+            font-size: 3rem;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        @media (max-width:400px) {
+            #clock
+            {
+                font-size: 2rem;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="dots"><p></p><p></p><p></p></div>
+        <div id="clock">
+
+        </div>
+    </div>
+    
+
+    <script>
+        let clock = document.getElementById("clock")
+        function getCurrentTime(){
+            let time = new Date().toLocaleTimeString()
+            clock.innerText = time
+        }
+
+        setInterval(getCurrentTime,1000)
+        
+
+    </script>
+</body>
+</html>
